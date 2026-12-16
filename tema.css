@@ -1,0 +1,38 @@
+/* ============================================================
+   TEMA — colores y tipografías del sitio.
+   Editá los valores de acá para cambiar el look completo (las 4
+   páginas usan este archivo). No hace falta tocar styles.css.
+   Después de guardar, subí este archivo junto con los demás.
+   ============================================================ */
+
+:root {
+
+  /* ---------- FONDOS ---------- */
+  --bg: #e4e4c6;            /* fondo general de la página */
+  --bg-deep: #d6cbae;       /* fondo del menú móvil y sombras de fondo */
+  --panel: #efe9da;         /* fondo de las tarjetas (fichas, publicaciones) */
+  --panel-raised: #f7f2e6;  /* fondo más claro, texto sobre botones de color */
+
+  /* ---------- LÍNEAS SUTILES ---------- */
+  --line: rgba(22, 48, 46, 0.14);       /* bordes de tarjetas y separadores */
+  --line-soft: rgba(22, 48, 46, 0.06);  /* separadores muy tenues */
+
+  /* ---------- TEXTO ---------- */
+  --ink: #16302e;       /* texto principal (títulos, párrafos) */
+  --ink-dim: #3b5754;   /* texto secundario (descripciones) */
+  --muted: #5c6b5e;     /* texto apagado (fechas, menú, pie de página) */
+
+  /* ---------- ACENTOS DE COLOR ---------- */
+  --achiote: #c4531f;         /* naranja principal — botones, puntos de línea de tiempo */
+  --achiote-bright: #a8390f;  /* naranja oscuro — usado como texto (eyebrows, links) */
+  --achiote-vivid: #e06b34;   /* naranja vivo — solo sobre la foto de perfil (fondo oscuro) */
+  --anil: #1f8a82;            /* verde-azulado — bordes al pasar el mouse */
+  --anil-bright: #0f5f55;     /* verde-azulado oscuro — usado como texto */
+  --pelibuey: #7a5a2e;        /* café/tostado — etiquetas pequeñas de las tarjetas */
+
+  /* ---------- TIPOGRAFÍAS ---------- */
+  --font-display: "Newsreader", serif;    /* títulos */
+  --font-body: "Archivo", sans-serif;     /* texto normal */
+  --font-mono: "Space Mono", monospace;   /* etiquetas, fechas, menú */
+
+}

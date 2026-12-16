@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.classList.add('js')</script>
+<script>
+(function () {
+  var MAP = { 'index-en.html': 'index.html', 'desarrollo-en.html': 'desarrollo.html' };
+  var page = location.pathname.split('/').pop() || 'index-en.html';
+  if (localStorage.getItem('site-lang') === 'es' && MAP[page]) location.replace(MAP[page]);
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e4dcc6">
+<title>Development — Jesús Alberto Mezo Solís</title>
+<meta name="description" content="Precision livestock technology (AgTech) development: Paddock Planner, Agritraz (livestock management app), and the Leaf Morphometric Analysis System.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,500;1,600&family=Archivo:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tema.css?v=1">
+<link rel="stylesheet" href="styles.css?v=7">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="container">
+    <a href="index-en.html" class="brand">Jesús Mezo <span>Solís</span></a>
+    <div style="display:flex; align-items:center; gap:16px;">
+      <span class="lang-switch"><a href="desarrollo.html" data-lang-switch="es">ES</a> · <span class="lang-current">EN</span></span>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index-en.html">About</a></li>
+        <li><a href="investigacion.html">Research</a></li>
+        <li><a href="desarrollo-en.html">Development</a></li>
+        <li><a href="asesorias.html">Advisory</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="scene-viewport">
+  <header class="scene hero" style="padding-bottom:20px;">
+    <div class="container">
+      <p class="eyebrow">Field software</p>
+      <h1 style="font-size:clamp(2.1rem, 4.4vw, 3rem);">Technology development.</h1>
+    </div>
+  </header>
+</div>
+
+<div class="scene-viewport">
+  <section class="scene section">
+    <div class="container">
+      <div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));">
+
+        <article class="card-3d" data-preview="infografia-potreros.jpg" data-preview-alt="Paddock Planner infographic">
+          <p class="card-kicker">Web · Leaflet · Turf.js</p>
+          <h3>Paddock Planner</h3>
+          <p>Regenerative grazing planner: draw paddocks on a map, calculate area and stocking rate, rotate lots, track occupation history, and run bromatological analysis per paddock. Works offline and syncs when reconnected.</p>
+          <a class="card-link" href="https://snow-dugong-906541.hostingersite.com/" target="_blank" rel="noopener">Open the app →</a>
+          <span class="card-tap-hint">🖼 Tap to view infographic</span>
+        </article>
+
+        <article class="card-3d" data-preview="infografia-agritraz.jpg" data-preview-alt="Agritraz infographic">
+          <p class="card-kicker">Android · Kotlin · Jetpack Compose</p>
+          <h3>Agritraz</h3>
+          <p>Native app for management, traceability, and analysis of livestock operations. Dashboards for health, weight, reproduction, and genetics; inbreeding calculation; chatbot with herd recommendations; QR reading and geolocation for traceability.</p>
+          <span class="card-tap-hint">🖼 Tap to view infographic</span>
+        </article>
+
+        <article class="card-3d" data-preview="infografia-hojas.jpg" data-preview-alt="Leaf Morphometric Analysis System infographic">
+          <p class="card-kicker">Python · OpenCV · Tkinter</p>
+          <h3>Leaf Morphometric Analysis System <span class="mono" style="font-size:0.6em; color:var(--muted);">v2.3</span></h3>
+          <p>Real-time leaf phenotyping via computer vision: area, perimeter, length/width, circularity, compactness, eccentricity, and solidity, with automatic scale calibration from a reference square. CIE L*a*b* colorimetric analysis to detect chlorosis and water stress.</p>
+          <a class="card-link" href="https://github.com/jeueee/Folio-scan/releases/download/v2.3/FolioScan_Instalador_v2.3.exe">Download installer (Windows) →</a>
+          <span class="card-tap-hint">🖼 Tap to view infographic</span>
+        </article>
+
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>© <span id="year"></span> Jesús Alberto Mezo Solís · Conkal, Yucatán, Mexico</span>
+    <span><a href="https://www.researchgate.net/profile/Jesus-Mezo" target="_blank" rel="noopener">ResearchGate</a> · <a href="https://orcid.org/0000-0001-8601-7628" target="_blank" rel="noopener">ORCID</a> · <a href="https://www.linkedin.com/in/jesus-mezo-896ab5361/" target="_blank" rel="noopener">LinkedIn</a> · <a href="CV-Mezo-Solis.pdf" download="CV-Jesus-Mezo-Solis.pdf">CV (PDF)</a> · <a href="mailto:jesusmezo.solis@gmail.com">jesusmezo.solis@gmail.com</a></span>
+  </div>
+</footer>
+
+<div class="hover-preview" aria-hidden="true">
+  <button class="hover-preview-close" type="button" aria-label="Close">✕</button>
+  <img src="" alt="">
+</div>
+
+<script src="main.js?v=7"></script>
+</body>
+</html>

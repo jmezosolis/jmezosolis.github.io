@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.classList.add('js')</script>
+<script>
+(function () {
+  var MAP = { 'index.html': 'index-en.html', 'desarrollo.html': 'desarrollo-en.html' };
+  var page = location.pathname.split('/').pop() || 'index.html';
+  if (localStorage.getItem('site-lang') === 'en' && MAP[page]) location.replace(MAP[page]);
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e4dcc6">
+<title>Desarrollo — Jesús Alberto Mezo Solís</title>
+<meta name="description" content="Desarrollo de tecnología para ganadería de precisión (AgTech): Planificador de Potreros, Agritraz (app de gestión ganadera) y el Sistema de Análisis Morfométrico de Hojas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,500;1,600&family=Archivo:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tema.css?v=1">
+<link rel="stylesheet" href="styles.css?v=7">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="container">
+    <a href="index.html" class="brand">Jesús Mezo <span>Solís</span></a>
+    <div style="display:flex; align-items:center; gap:16px;">
+      <span class="lang-switch"><span class="lang-current">ES</span> · <a href="desarrollo-en.html" data-lang-switch="en">EN</a></span>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="navLinks">Menú</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Sobre mí</a></li>
+        <li><a href="investigacion.html">Investigación</a></li>
+        <li><a href="desarrollo.html">Desarrollo</a></li>
+        <li><a href="asesorias.html">Asesorías</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="scene-viewport">
+  <header class="scene hero" style="padding-bottom:20px;">
+    <div class="container">
+      <p class="eyebrow">Software de campo</p>
+      <h1 style="font-size:clamp(2.1rem, 4.4vw, 3rem);">Desarrollo tecnológico.</h1>
+    </div>
+  </header>
+</div>
+
+<div class="scene-viewport">
+  <section class="scene section">
+    <div class="container">
+      <div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));">
+
+        <article class="card-3d" data-preview="infografia-potreros.jpg" data-preview-alt="Infografía del Planificador de Potreros">
+          <p class="card-kicker">Web · Leaflet · Turf.js</p>
+          <h3>Planificador de Potreros</h3>
+          <p>Planificador de pastoreo regenerativo: trazado de potreros sobre mapa, cálculo de superficie y capacidad de carga, rotación de lotes, historial de ocupación y análisis bromatológico por potrero. Funciona sin conexión y sincroniza al reconectar.</p>
+          <a class="card-link" href="https://snow-dugong-906541.hostingersite.com/" target="_blank" rel="noopener">Abrir la app →</a>
+          <span class="card-tap-hint">🖼 Toca para ver infografía</span>
+        </article>
+
+        <article class="card-3d" data-preview="infografia-agritraz.jpg" data-preview-alt="Infografía de Agritraz">
+          <p class="card-kicker">Android · Kotlin · Jetpack Compose</p>
+          <h3>Agritraz</h3>
+          <p>App nativa de gestión, trazabilidad y análisis de explotaciones ganaderas. Dashboards de salud, peso, reproducción y genética; cálculo de consanguinidad; chatbot de recomendaciones sobre el hato; lectura QR y geolocalización para trazabilidad.</p>
+          <span class="card-tap-hint">🖼 Toca para ver infografía</span>
+        </article>
+
+        <article class="card-3d" data-preview="infografia-hojas.jpg" data-preview-alt="Infografía del Sistema de Análisis Morfométrico de Hojas">
+          <p class="card-kicker">Python · OpenCV · Tkinter</p>
+          <h3>Sistema de Análisis Morfométrico de Hojas <span class="mono" style="font-size:0.6em; color:var(--muted);">v2.3</span></h3>
+          <p>Fenotipiado foliar en tiempo real por visión artificial: área, perímetro, largo/ancho, circularidad, compacidad, excentricidad y solidez, con calibración automática por cuadrado de referencia. Análisis colorimétrico CIE L*a*b* para detectar clorosis y estrés hídrico.</p>
+          <a class="card-link" href="https://github.com/jeueee/Folio-scan/releases/download/v2.3/FolioScan_Instalador_v2.3.exe">Descargar instalador (Windows) →</a>
+          <span class="card-tap-hint">🖼 Toca para ver infografía</span>
+        </article>
+
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>© <span id="year"></span> Jesús Alberto Mezo Solís · Conkal, Yucatán, México</span>
+    <span><a href="https://www.researchgate.net/profile/Jesus-Mezo" target="_blank" rel="noopener">ResearchGate</a> · <a href="https://orcid.org/0000-0001-8601-7628" target="_blank" rel="noopener">ORCID</a> · <a href="https://www.linkedin.com/in/jesus-mezo-896ab5361/" target="_blank" rel="noopener">LinkedIn</a> · <a href="CV-Mezo-Solis.pdf" download="CV-Jesus-Mezo-Solis.pdf">CV (PDF)</a> · <a href="mailto:jesusmezo.solis@gmail.com">jesusmezo.solis@gmail.com</a></span>
+  </div>
+</footer>
+
+<div class="hover-preview" aria-hidden="true">
+  <button class="hover-preview-close" type="button" aria-label="Cerrar">✕</button>
+  <img src="" alt="">
+</div>
+
+<script src="main.js?v=7"></script>
+</body>
+</html>

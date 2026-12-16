@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.classList.add('js')</script>
+<script>
+(function () {
+  var MAP = { 'index-en.html': 'index.html', 'desarrollo-en.html': 'desarrollo.html' };
+  var page = location.pathname.split('/').pop() || 'index-en.html';
+  if (localStorage.getItem('site-lang') === 'es' && MAP[page]) location.replace(MAP[page]);
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e4dcc6">
+<title>About — Jesús Alberto Mezo Solís</title>
+<meta name="description" content="Jesús Alberto Mezo Solís — researcher in tropical animal production and developer of precision livestock technology (AgTech). Open to opportunities with livestock tech companies, research centers, and universities.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,500;1,600&family=Archivo:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tema.css?v=1">
+<link rel="stylesheet" href="styles.css?v=7">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="container">
+    <a href="index-en.html" class="brand">Jesús Mezo <span>Solís</span></a>
+    <div style="display:flex; align-items:center; gap:16px;">
+      <span class="lang-switch"><a href="index.html" data-lang-switch="es">ES</a> · <span class="lang-current">EN</span></span>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index-en.html">About</a></li>
+        <li><a href="investigacion.html">Research</a></li>
+        <li><a href="desarrollo-en.html">Development</a></li>
+        <li><a href="asesorias.html">Advisory</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="scene-viewport">
+  <header class="scene hero" style="padding-bottom:40px;">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">About me</p>
+        <h1 style="font-size:clamp(2.1rem, 4.4vw, 3rem);">M.Sc. Agri-Food Sciences<br>Science and Technology for Livestock</h1>
+        <div style="display:flex; gap:10px; margin-top:14px;">
+          <a class="icon-link" href="https://www.researchgate.net/profile/Jesus-Mezo" target="_blank" rel="noopener" aria-label="ResearchGate profile" title="ResearchGate">
+            <img src="researchgate-icon.png" alt="">
+          </a>
+          <a class="icon-link" href="https://orcid.org/0000-0001-8601-7628" target="_blank" rel="noopener" aria-label="ORCID profile" title="ORCID">
+            <svg viewBox="0 0 40 40" width="40" height="40" role="img" aria-hidden="true">
+              <rect width="40" height="40" fill="#A6CE39"></rect>
+              <text x="20" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff">iD</text>
+            </svg>
+          </a>
+          <a class="icon-link" href="https://www.linkedin.com/in/jesus-mezo-896ab5361/" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn">
+            <svg viewBox="0 0 40 40" width="40" height="40" role="img" aria-hidden="true">
+              <rect width="40" height="40" fill="#0A66C2"></rect>
+              <text x="20" y="27" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#ffffff">in</text>
+            </svg>
+          </a>
+          <a class="icon-link" href="CV-Mezo-Solis.pdf" download="CV-Jesus-Mezo-Solis.pdf" aria-label="Download CV (PDF)" title="Download CV (PDF)">
+            <svg viewBox="0 0 40 40" width="40" height="40" role="img" aria-hidden="true">
+              <rect width="40" height="40" fill="#C4531F"></rect>
+              <text x="20" y="25" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">PDF</text>
+            </svg>
+          </a>
+        </div>
+        <p class="lede" style="margin-top:22px; text-align:justify;">I combine research on tropical ruminants with precision livestock farming and technology development. I use <em>machine learning</em> and custom software to turn biometric, imaging, and management data into key decisions for traceability, genetic improvement, reproduction, and sustainability.</p>
+      </div>
+      <div class="portrait-frame">
+        <img src="foto-perfil.jpg" alt="Portrait of Jesús Alberto Mezo Solís" fetchpriority="high" decoding="async">
+        <div class="portrait-caption">Jesús Alberto Mezo Solís</div>
+      </div>
+    </div>
+  </header>
+</div>
+
+<div class="scene-viewport">
+  <section class="scene section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Profile</p>
+        <h2>Professional focus</h2>
+      </div>
+      <div class="card-grid">
+        <div class="card-3d">
+          <p class="card-kicker">Specialty</p>
+          <h3 style="font-size:1.15rem;">Tropical animal production</h3>
+          <p style="text-align:justify;">Reproduction, carcass traits, and milk production in small hair sheep — <span class="sci-name">Pelibuey</span> and <span class="sci-name">Katahdin</span> — under humid tropical conditions.</p>
+        </div>
+        <div class="card-3d">
+          <p class="card-kicker">Languages</p>
+          <h3 style="font-size:1.15rem;">Spanish &amp; technical English</h3>
+          <p style="text-align:justify;"><strong style="color:var(--ink)">Spanish</strong> — native. <strong style="color:var(--ink)">English</strong> — scientific reading, technical level.</p>
+        </div>
+        <div class="card-3d">
+          <p class="card-kicker">Conferences &amp; seminars</p>
+          <h3 style="font-size:1.15rem;">Oral and poster presentations</h3>
+          <p style="text-align:justify;">Colombia and Mexico — reproduction, carcass traits, and dairy products from hair sheep.</p>
+          <a class="card-link" href="investigacion.html">See conference participation →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>© <span id="year"></span> Jesús Alberto Mezo Solís · Conkal, Yucatán, Mexico</span>
+    <span><a href="https://www.researchgate.net/profile/Jesus-Mezo" target="_blank" rel="noopener">ResearchGate</a> · <a href="https://orcid.org/0000-0001-8601-7628" target="_blank" rel="noopener">ORCID</a> · <a href="https://www.linkedin.com/in/jesus-mezo-896ab5361/" target="_blank" rel="noopener">LinkedIn</a> · <a href="CV-Mezo-Solis.pdf" download="CV-Jesus-Mezo-Solis.pdf">CV (PDF)</a> · <a href="mailto:jesusmezo.solis@gmail.com">jesusmezo.solis@gmail.com</a></span>
+  </div>
+</footer>
+
+<script src="main.js?v=7"></script>
+</body>
+</html>

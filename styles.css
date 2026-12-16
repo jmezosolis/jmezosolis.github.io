@@ -1,0 +1,622 @@
+/* ============================================================
+   Sistema de diseño — Jesús Alberto Mezo Solís
+   "Del calibrador al dato": producción animal tropical + software
+   Paleta "Sascab & Cenote" y tipografías: ver tema.css.
+   Este archivo es solo estructura/layout — no tiene colores sueltos.
+   ============================================================ */
+
+:root {
+  --container: 1120px;
+  --radius: 3px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  background-image:
+    radial-gradient(ellipse 900px 500px at 15% -10%, rgba(31, 138, 130, 0.10), transparent 60%),
+    radial-gradient(ellipse 700px 500px at 110% 20%, rgba(196, 83, 31, 0.09), transparent 55%);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--achiote); color: var(--panel-raised); }
+
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.12;
+  margin: 0;
+  color: var(--ink);
+}
+h1 em, h2 em, h3 em, .sci-name {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--anil-bright);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--achiote-bright);
+}
+
+.lede {
+  font-size: 1.15rem;
+  color: var(--ink-dim);
+  max-width: 62ch;
+  line-height: 1.7;
+}
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* ---------- Reduced motion: kill everything below without exception ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .scene, .card-3d { transform: none !important; opacity: 1 !important; }
+}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+  background: rgba(228, 220, 198, 0.86);
+  border-bottom: 1px solid var(--line-soft);
+}
+.site-nav .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+.brand {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+.brand span { color: var(--achiote-bright); }
+
+.nav-links {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav-links a {
+  display: inline-block;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  transition: color 0.2s var(--ease), background 0.2s var(--ease);
+}
+.nav-links a:hover { color: var(--ink); background: var(--line-soft); }
+.nav-links a:focus-visible,
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--anil-bright);
+  outline-offset: 2px;
+}
+.nav-links a[aria-current="page"] {
+  color: var(--achiote-bright);
+  box-shadow: inset 0 -2px 0 0 var(--achiote-bright);
+}
+.nav-toggle { display: none; }
+
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.lang-switch a { color: var(--muted); text-decoration: none; }
+.lang-switch a:hover { color: var(--ink); }
+.lang-switch .lang-current { color: var(--achiote-bright); font-weight: 700; }
+
+@media (max-width: 760px) {
+  .nav-links {
+    position: fixed;
+    inset: 64px 0 auto 0;
+    flex-direction: column;
+    background: var(--bg-deep);
+    border-bottom: 1px solid var(--line);
+    padding: 8px;
+    transform: translateY(-8px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+  }
+  .nav-links.open {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .nav-links a { padding: 14px; }
+  .nav-links a[aria-current="page"] { box-shadow: inset 3px 0 0 0 var(--achiote-bright); }
+  .nav-toggle {
+    display: block;
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 10px 14px;
+    min-height: 44px;
+    cursor: pointer;
+  }
+}
+
+/* ============================================================
+   ESCENAS 3D — bloques de presentación que rotan al entrar
+   ============================================================ */
+.scene-viewport { perspective: 1400px; overflow: hidden; }
+/* Sin JS (falló la carga, bloqueado, deshabilitado) las escenas se ven
+   completas y estáticas desde el inicio — nunca dependen de JS para
+   simplemente ser visibles. Solo si "js" corrió (ver el script inline en
+   <head>) se activa el estado oculto de partida que main.js anima al
+   entrar en el viewport. */
+html.js .scene {
+  transform: perspective(1400px) rotateX(8deg) translateY(46px) translateZ(-60px);
+  opacity: 0;
+  transition: transform 0.9s var(--ease), opacity 0.9s var(--ease);
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+html.js .scene.in-view {
+  transform: perspective(1400px) rotateX(0deg) translateY(0) translateZ(0);
+  opacity: 1;
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  padding: 44px 0 64px;
+  position: relative;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 48px;
+  align-items: center;
+}
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: 1fr; }
+}
+.hero h1 {
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  margin: 14px 0 22px;
+}
+.hero-actions { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+
+/* Escena ambiente de fichas 3D en el hero */
+.specimen-stage {
+  position: relative;
+  height: 360px;
+  perspective: 1600px;
+}
+.specimen-card {
+  position: absolute;
+  width: 168px;
+  padding: 16px 16px 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 30px 60px -20px rgba(22, 48, 46, 0.28);
+  transform-style: preserve-3d;
+  animation: driftCard 9s var(--ease) infinite;
+}
+.specimen-card .tag-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.specimen-card .tag-value {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  color: var(--anil-bright);
+  margin-top: 6px;
+}
+.specimen-card .tag-icon { font-size: 26px; margin-bottom: 10px; display: block; }
+.specimen-card--1 { top: 4%; left: 6%; animation-delay: 0s; }
+.specimen-card--2 { top: 18%; left: 42%; animation-delay: -3s; }
+.specimen-card--3 { top: 48%; left: 8%; animation-delay: -6s; }
+.specimen-card--4 { top: 54%; left: 46%; animation-delay: -1.5s; }
+
+@keyframes driftCard {
+  0%, 100% { transform: rotateX(10deg) rotateY(-14deg) translateY(0px); }
+  50% { transform: rotateX(6deg) rotateY(-8deg) translateY(-14px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .specimen-card { animation: none; }
+}
+@media (max-width: 860px) {
+  .specimen-stage { height: 280px; }
+  .specimen-card { width: 136px; padding: 12px; }
+}
+
+/* ============================================================
+   RETRATO — foto de perfil, misma familia visual que las fichas 3D
+   (leve inclinación, borde, sombra), con una placa de crédito abajo
+   en vez de un "tag" de espécimen (acá la persona no es una medida).
+   ============================================================ */
+.portrait-frame {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 60px -20px rgba(22, 48, 46, 0.32);
+  transform: perspective(1000px) rotateY(-4deg) rotateX(2deg);
+  transition: transform 0.5s var(--ease);
+}
+.portrait-frame:hover { transform: perspective(1000px) rotateY(0deg) rotateX(0deg); }
+.portrait-frame img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
+.portrait-caption {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  background: linear-gradient(0deg, rgba(9, 15, 14, 0.88), transparent);
+  padding: 34px 18px 14px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--panel-raised);
+}
+.portrait-caption span { color: var(--achiote-vivid); }
+@media (max-width: 860px) { .portrait-frame { max-width: 340px; margin: 0 auto; } }
+
+/* ============================================================
+   ÍCONOS DE RED / PERFIL
+   ============================================================ */
+.icon-link {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.icon-link:hover { transform: translateY(-2px); box-shadow: 0 8px 20px -8px rgba(22, 48, 46, 0.4); }
+.icon-link img { width: 100%; height: 100%; display: block; }
+
+/* ============================================================
+   BOTONES
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s var(--ease), background 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--achiote); color: var(--panel-raised); }
+.btn-primary:hover { background: var(--achiote-bright); }
+.btn-outline { border-color: var(--line); color: var(--ink); }
+.btn-outline:hover { border-color: var(--anil-bright); color: var(--anil-bright); }
+
+/* ============================================================
+   SECCIONES / TIPOGRAFÍA DE CONTENIDO
+   ============================================================ */
+.section { padding: 64px 0; }
+.section-head { max-width: 68ch; margin-bottom: 40px; }
+.section-head h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); margin-top: 10px; }
+.section-alt { background: var(--panel); border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
+
+/* ============================================================
+   FICHAS (specimen cards) — grillas de proyectos / publicaciones
+   ============================================================ */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 20px;
+}
+.card-3d {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px;
+  transform: perspective(1000px) rotateX(4deg);
+  transition: transform 0.4s var(--ease), border-color 0.3s var(--ease);
+}
+.card-3d:hover { transform: perspective(1000px) rotateX(0deg) translateY(-4px); border-color: var(--anil); }
+.card-3d .card-kicker {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pelibuey);
+}
+.card-3d h3 { font-size: 1.35rem; margin: 10px 0 10px; }
+.card-3d p { color: var(--ink-dim); margin: 0 0 14px; }
+.stack-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.stack-tags span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--anil-bright);
+  border: 1px solid rgba(31, 138, 130, 0.4);
+  border-radius: var(--radius);
+  padding: 3px 8px;
+}
+.card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--achiote-bright);
+  text-decoration: none;
+}
+.card-link:hover { text-decoration: underline; }
+button.card-link { background: none; border: none; padding: 0; cursor: pointer; }
+
+/* ============================================================
+   VISTA PREVIA AL PASAR EL MOUSE — ventana emergente grande con la
+   infografía, sin necesidad de clic. pointer-events:none en todo el
+   overlay es a propósito: así nunca "roba" el cursor a la ficha de
+   abajo, y el mouseleave de la ficha sigue funcionando con normalidad
+   aunque la imagen la tape visualmente. En táctil (sin hover), tocar
+   la ficha cumple el mismo rol; main.js controla el toggle ahí.
+   ============================================================ */
+.hover-preview {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  background: rgba(9, 15, 14, 0.72);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s var(--ease);
+}
+.hover-preview.is-open { opacity: 1; }
+.hover-preview img {
+  max-width: min(92vw, 900px);
+  max-height: 86vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--radius);
+  background: var(--panel-raised);
+  box-shadow: 0 40px 80px -20px rgba(9, 15, 14, 0.55);
+  transform: scale(0.96);
+  transition: transform 0.2s var(--ease);
+}
+.hover-preview.is-open img { transform: scale(1); }
+
+/* Botón de cerrar y "pista" de que la ficha es tocable: solo tienen
+   sentido en dispositivos sin hover real (táctiles). En mouse, el
+   hover ya muestra/oculta solo. */
+.hover-preview-close { display: none; }
+.card-tap-hint { display: none; }
+@media (hover: none) {
+  .hover-preview-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: max(14px, env(safe-area-inset-top));
+    right: 14px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--panel-raised);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 16px;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  .card-tap-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--anil-bright);
+  }
+}
+@media (max-width: 640px) {
+  .hover-preview { padding: 16px; }
+  .hover-preview img { max-width: 94vw; max-height: 80vh; }
+}
+
+/* ============================================================
+   PUBLICACIONES DESTACADAS — figuras reales de los papers, montadas
+   como una "placa" clara (estilo lámina de campo/museo) sobre la ficha
+   oscura, en vez de flotar la imagen suelta sobre el fondo verde.
+   ============================================================ */
+.pub-featured-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  margin-bottom: 56px;
+}
+.pub-figure-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  text-decoration: none;
+  display: block;
+  transform: perspective(1000px) rotateX(3deg);
+  transition: transform 0.4s var(--ease), border-color 0.3s var(--ease);
+}
+.pub-figure-card:hover { transform: perspective(1000px) rotateX(0deg) translateY(-4px); border-color: var(--anil); }
+.pub-figure-plate {
+  background: var(--ink);
+  padding: 16px;
+  min-height: 176px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pub-figure-plate img { max-height: 176px; width: auto; margin: 0 auto; }
+.pub-figure-body { padding: 16px 18px 20px; }
+.pub-figure-body h3 { font-size: 1rem; line-height: 1.35; margin: 8px 0 8px; }
+.pub-figure-meta { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); }
+.pub-list-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+  margin-bottom: 8px;
+}
+.pub-list-head h3 { font-size: 1rem; color: var(--ink-dim); font-weight: 500; font-style: italic; font-family: var(--font-display); }
+
+/* ============================================================
+   PUBLICACIONES — bloques por año
+   ============================================================ */
+.pub-year {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--achiote-bright);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+  margin: 44px 0 18px;
+}
+.pub-year:first-of-type { margin-top: 0; }
+.pub-item {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line-soft);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+}
+.pub-item .pub-title { color: var(--ink); font-weight: 600; }
+.pub-item .pub-meta {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.pub-item .pub-meta a { color: var(--anil-bright); text-decoration: none; }
+.pub-item .pub-meta a:hover { text-decoration: underline; }
+
+/* ============================================================
+   TIMELINE (experiencia / formación / congresos)
+   ============================================================ */
+.timeline { border-left: 1px solid var(--line); padding-left: 24px; display: flex; flex-direction: column; gap: 28px; }
+.timeline-item { position: relative; }
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -29px;
+  top: 4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--achiote);
+  box-shadow: 0 0 0 3px var(--bg);
+}
+.timeline-item .t-period {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+.timeline-item h3 { font-size: 1.1rem; margin: 4px 0 4px; }
+.timeline-item p { margin: 0; color: var(--ink-dim); }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer {
+  border-top: 1px solid var(--line-soft);
+  padding: 36px 0;
+  margin-top: 40px;
+}
+.site-footer .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+.site-footer a { color: var(--muted); text-decoration: none; }
+.site-footer a:hover { color: var(--ink); }
+
+/* ============================================================
+   VIEW TRANSITIONS — "vuelta de tarjeta" entre páginas.
+   navigation: auto activa la transición nativa entre documentos
+   (Chrome/Edge modernos); en navegadores sin soporte, la navegación
+   ocurre normal, sin animación — progressive enhancement real.
+   ============================================================ */
+@view-transition {
+  navigation: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: pageFlipOut 0.5s var(--ease) forwards;
+  }
+  ::view-transition-new(root) {
+    animation: pageFlipIn 0.5s var(--ease) forwards;
+  }
+}
+@keyframes pageFlipOut {
+  to { transform: perspective(1800px) rotateY(-8deg) translateZ(-120px); opacity: 0; }
+}
+@keyframes pageFlipIn {
+  from { transform: perspective(1800px) rotateY(8deg) translateZ(-120px); opacity: 0; }
+  to { transform: perspective(1800px) rotateY(0deg) translateZ(0); opacity: 1; }
+}
+
+/* ============================================================
+   UTILIDADES
+   ============================================================ */
+.mono { font-family: var(--font-mono); }
+.center { text-align: center; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+@media (max-width: 760px) { .grid-2 { grid-template-columns: 1fr; } }
