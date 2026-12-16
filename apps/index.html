@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agricultura inteligente</title>
+<meta name="description" content="Apps de ganadería y agricultura: medición, composición corporal y agricultura inteligente.">
+<style>
+:root{--bg:#f4f5f3;--card:#fff;--ink:#17301f;--muted:#5d6b61;--line:#dfe4de;--acc:#1f5e3b;--onacc:#fff;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#101612;--card:#18211b;--ink:#e8efe9;--muted:#9bab9f;--line:#2a372d;--acc:#6fcf97;--onacc:#0b130e;--shadow:none}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header,main,footer{max-width:960px;margin:0 auto;padding:0 16px}
+header{padding-top:40px;padding-bottom:8px;text-align:center}
+h1{margin:0 0 4px;font-size:1.8rem}
+header p{margin:0;color:var(--muted)}
+h2{margin:32px 0 12px;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,150px));justify-content:center;gap:16px;margin-top:28px}
+.cel{position:relative;height:170px}
+.app{width:100%;height:100%;justify-content:flex-start;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 12px 16px;background:var(--card);border:1px solid var(--line);border-radius:18px;color:inherit;font:inherit;text-align:center;cursor:pointer;box-shadow:var(--shadow);transition:transform .18s,border-color .18s}
+.cel:hover .app,.cel:focus-within .app,.cel.abierta .app{transform:scale(1.07);border-color:var(--acc);position:relative;z-index:2;outline:none}
+.ico{flex:none;width:80px;height:80px;border-radius:20px;object-fit:cover;display:grid;place-items:center;font-size:34px;font-weight:700;color:var(--onacc);background:var(--acc)}
+img.ico{background:var(--bg)}
+.app b{font-size:.95rem;line-height:1.2;min-height:2.4em;display:flex;align-items:center}
+.burbuja{display:none;pointer-events:none;position:absolute;z-index:5;left:50%;top:calc(100% + 10px);width:230px;transform:translateX(-50%);padding:14px;background:var(--card);border:1px solid var(--acc);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.18);text-align:left;font-size:.9rem;line-height:1.4}
+.burbuja::before{content:"";position:absolute;top:-7px;left:50%;width:12px;height:12px;background:var(--card);border-left:1px solid var(--acc);border-top:1px solid var(--acc);transform:translateX(-50%) rotate(45deg)}
+.cel:hover .burbuja,.cel:focus-within .burbuja,.cel.abierta .burbuja{display:block}
+.burbuja p{margin:0 0 8px}
+.burbuja small{color:var(--acc);font-weight:600}
+/* En los bordes, la burbuja no se sale de la pantalla */
+.cel.izq .burbuja{left:0;transform:none}.cel.izq .burbuja::before{left:40px}
+.cel.der .burbuja{left:auto;right:0;transform:none}.cel.der .burbuja::before{left:auto;right:40px;transform:rotate(45deg)}
+.sust{margin-top:8px}
+.sust p.intro{color:var(--muted);margin:0 0 16px;font-size:.9rem}
+.carrusel{position:relative}
+.pista{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;scrollbar-width:thin}
+.art{flex:0 0 220px;scroll-snap-align:start;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;color:inherit;text-decoration:none;box-shadow:var(--shadow);transition:transform .18s,border-color .18s}
+.art:hover,.art:focus-visible{transform:translateY(-4px);border-color:var(--acc);outline:none}
+.art .placa{flex:none;height:150px;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center;padding:10px}
+.art .placa img{display:block;width:auto;height:auto;max-width:100%;max-height:130px;object-fit:contain}
+.art .placa svg{width:64px;height:64px;color:#1f5e3b}
+.art .cuerpo{position:relative;background:var(--card);padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px}
+.art .tema{font-weight:700;font-size:.95rem;line-height:1.25}
+.art .rev{font-size:.78rem;color:var(--muted)}
+.art .app-chip{align-self:flex-start;margin-top:6px;padding:2px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:.72rem;color:var(--acc);font-weight:600}
+.flecha{position:absolute;top:50%;transform:translateY(-60%);z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.2rem;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.flecha:hover{border-color:var(--acc);color:var(--acc)}
+.flecha.ant{left:-6px}.flecha.sig{right:-6px}
+.sust .sin{color:var(--muted);font-size:.85rem;margin:4px 0 0}
+footer{padding-top:32px;padding-bottom:40px;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>Agricultura inteligente</h1>
+</header>
+<main id="main"></main>
+<main class="sust" id="sustento"></main>
+<footer>Todas las apps funcionan en el navegador y se pueden instalar en el teléfono desde el menú del navegador.</footer>
+
+<script>
+var BASE = "https://jmezosolis.github.io/";
+var GRUPOS = [
+  { titulo: "Ganadería", apps: [
+    { n: "Santa Inés Calculadora", r: "santa-ines-calculadora-web", img: BASE + "santa-ines-calculadora-web/icons/icon-192.png", ref: ["peso_ml", "ecuaciones"],
+      t: "Estima el peso vivo de ovinos Santa Inés con el perímetro torácico y la altura. Guarda el historial y la curva de crecimiento de cada animal." },
+    { n: "Composición tisular", r: "composicion-tisular-ovinos-app", img: "iconos/composicion-tisular.png", ref: ["canal", "ultra", "vacio"],
+      t: "Estima cuántos kg de músculo, grasa y hueso tiene la canal de un ovino de pelo, a partir de peso, perímetro torácico, sexo y raza." },
+    { n: "Zoometric", r: "zoometric", img: "iconos/zoometric.png", ref: ["dorsal", "criollo"],
+      t: "Mide al animal con una sola foto lateral: alturas, profundidad de tórax y longitud corporal, sin conexión a internet." }
+  ]},
+  { titulo: "Agricultura y entomología", apps: [
+    { n: "Milpa Agricultura Inteligente", r: "agricultura-inteligente-sitio", hash: "movil/index.html", img: BASE + "agricultura-inteligente/favicon.png",
+      t: "Evalúa cultivos con imágenes de satélite e identifica plantas y enfermedades con inteligencia artificial." },
+    { n: "Fitometría", r: "fitometria", img: BASE + "fitometria/icono-192.png",
+      t: "Con la cámara mide el área foliar, cuenta semillas y estima el daño en las hojas." },
+    { n: "Entometría", r: "entometria", img: BASE + "entometria/icono-192.png",
+      t: "Mide insectos a partir de una imagen: cuerpo, patas, antenas, alas, nervaduras y conteo." }
+  ]}
+];
+
+var ART = {
+  peso_ml: { tema: "Peso vivo con machine learning", img: null, t: "Predicting Body Weight Through Biometric Measurements in Growing Hair Sheep Using Data Mining and Machine Learning Algorithms", a: "Vázquez-Martínez I., Tırınk C., Salazar-Cuytun R. et al.", r: "Tropical Animal Health and Production, 2023", u: "https://doi.org/10.1007/s11250-023-03717-x" },
+  ecuaciones: { tema: "Ecuaciones de peso vivo", img: null, t: "Utilidad de las ecuaciones de ajuste de peso vivo en ovinos de pelo", a: "Cruz-Encino R.E., Mezo-Solís J.A., Salazar-Cuytun R. et al.", r: "Bioagrociencias, 2023", u: "https://www.revista.ccba.uady.mx/ojs/index.php/BAC/article/view/4939" },
+  dorsal: { tema: "Área dorsal", img: "iconos/art-area-dorsal.png", t: "En corderos en crecimiento, ¿se puede predecir el peso corporal a partir del área dorsal?", a: "Gastelum-Delgado M.A., Barrientos Medina R.C., Arcos D.N., Mezo-Solís J.A. et al.", r: "Translational Animal Science, 2026", u: "https://www.researchgate.net/profile/Jesus-Mezo" },
+  criollo: { tema: "Cerdo criollo yucateco", img: "iconos/art-cerdo-criollo.png", t: "Application of Machine Learning Algorithms in Estimating Live Weight of Yucatecan Criollo Pigs Through Biometric Measurements", a: "Sierra-Vásquez A.C., Tırınk C., Mezo-Solís J.A. et al.", r: "Animals (MDPI), 2026", u: "https://doi.org/10.3390/ani16081134" },
+  canal: { tema: "Medidas biométricas en corderos", img: "iconos/art-medidas-corporales.png", t: "Prediction of Carcass Traits of Hair Sheep Lambs Using Body Measurements", a: "Bautista-Díaz E., Mezo-Solís J.A., Herrera-Camacho J. et al.", r: "Animals (MDPI), 2020", u: "https://doi.org/10.3390/ani10081276" },
+  ultra: { tema: "Ultrasonografía de la canal", img: "iconos/art-ultrasonografia.png", t: "La ultrasonografía revela características de la canal en ovinos de pelo", a: "Sosa-Garduza I. de J., García-Herrera R., Muñoz-Osorio G.A., Herrera-Camacho J., Mezo-Solís J.A.", r: "Bioagrociencias, 2023", u: "https://www.researchgate.net/profile/Jesus-Mezo" },
+  vacio: { tema: "Peso de la canal y peso vacío", img: null, t: "Use of Carcass Weight for Predicting Empty Body Weight in Hair Sheep in Different Physiological States", a: "Vázquez-Martínez I., Salazar-Cuytun R., Mezo-Solís J.A. et al.", r: "Small Ruminant Research, 2025", u: "https://www.researchgate.net/publication/385990712_Using_carcass_information_as_a_predictor_variable_of_empty_body_weight_empty_body_weight_gain_and_retained_energy_of_hair_sheep" }
+};
+var celdas = [];
+function cerrarTodas(salvo) {
+  celdas.forEach(function (c) { if (c !== salvo) { c.classList.remove("abierta"); } });
+}
+
+function celda(a, col, cols) {
+  var cel = document.createElement("div");
+  cel.className = "cel" + (col === 0 ? " izq" : col === cols - 1 ? " der" : "");
+
+  var btn = document.createElement("a");
+  btn.className = "app";
+  btn.href = BASE + a.r + "/" + (a.hash || ""); btn.target = "_blank"; btn.rel = "noopener";
+
+  function letra() { var d = document.createElement("div"); d.className = "ico"; d.textContent = a.n.charAt(0); return d; }
+  var ico;
+  if (a.img) {
+    ico = document.createElement("img");
+    ico.className = "ico"; ico.alt = ""; ico.loading = "lazy"; ico.src = a.img;
+    ico.onerror = function () { ico.replaceWith(letra()); };
+  } else { ico = letra(); }
+  var nombre = document.createElement("b"); nombre.textContent = a.n;
+  btn.append(ico, nombre);
+
+  var bur = document.createElement("div");
+  bur.className = "burbuja"; bur.setAttribute("role", "tooltip");
+  var p = document.createElement("p"); p.textContent = a.t;
+  var peq = document.createElement("small"); peq.textContent = (a.ref ? a.ref.length + " artículos de respaldo · " : "") + "clic para abrir";
+  bur.append(p, peq);
+
+  // En pantallas táctiles (sin cursor): primer toque muestra la información, segundo abre la app
+  btn.addEventListener("click", function (e) {
+    if (matchMedia("(hover: none)").matches && !cel.classList.contains("abierta")) {
+      e.preventDefault();
+      cerrarTodas(cel);
+      cel.classList.add("abierta");
+    }
+  });
+  cel.append(btn, bur);
+  celdas.push(cel);
+  return cel;
+}
+
+var main = document.getElementById("main");
+function columnas(grid) {
+  return getComputedStyle(grid).gridTemplateColumns.split(" ").length;
+}
+function pintar() {
+  main.innerHTML = ""; celdas = [];
+  var todas = [];
+  GRUPOS.forEach(function (g) { todas = todas.concat(g.apps); });
+  var grid = document.createElement("div"); grid.className = "grid";
+  main.appendChild(grid);
+  var cols = columnas(grid);
+  todas.forEach(function (a, i) { grid.appendChild(celda(a, i % cols, cols)); });
+}
+pintar();
+(function () {
+  var cont = document.getElementById("sustento");
+  var h = document.createElement("h2"); h.textContent = "Sustento científico";
+  var intro = document.createElement("p"); intro.className = "intro";
+  intro.textContent = "Publicaciones revisadas por pares en las que se basan las herramientas. Haz clic en una para leerla.";
+  cont.append(h, intro);
+
+  var NS = "http://www.w3.org/2000/svg";
+  function iconoDoc() {
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor"); svg.setAttribute("stroke-width", "1.6");
+    svg.setAttribute("stroke-linecap", "round"); svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+    ["M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z", "M14 3v5h5", "M9 13h6", "M9 17h6", "M9 9h2"].forEach(function (d) {
+      var p = document.createElementNS(NS, "path"); p.setAttribute("d", d); svg.appendChild(p);
+    });
+    return svg;
+  }
+
+  var pista = document.createElement("div"); pista.className = "pista";
+  var ORDEN = ["canal", "dorsal", "criollo", "peso_ml", "ecuaciones", "ultra", "vacio"];
+  var appDe = {}, sin = [];
+  GRUPOS.forEach(function (g) { g.apps.forEach(function (a) {
+    if (!a.ref) { sin.push(a.n); return; }
+    a.ref.forEach(function (k) { if (!appDe[k]) appDe[k] = a.n; });
+  }); });
+  ORDEN.forEach(function (k) {
+    if (!appDe[k]) return;
+    var x = ART[k];
+    var card = document.createElement("a");
+    card.className = "art"; card.href = x.u; card.target = "_blank"; card.rel = "noopener";
+    card.setAttribute("aria-label", x.t);
+    var placa = document.createElement("div"); placa.className = "placa";
+    if (x.img) { var im = document.createElement("img"); im.src = x.img; im.alt = ""; im.loading = "lazy"; placa.appendChild(im); }
+    else { placa.appendChild(iconoDoc()); }
+    var cuerpo = document.createElement("div"); cuerpo.className = "cuerpo";
+    var tema = document.createElement("span"); tema.className = "tema"; tema.textContent = x.tema;
+    var rev = document.createElement("span"); rev.className = "rev"; rev.textContent = x.r;
+    var chip = document.createElement("span"); chip.className = "app-chip"; chip.textContent = appDe[k];
+    cuerpo.append(tema, rev, chip);
+    card.append(placa, cuerpo);
+    pista.appendChild(card);
+  });
+
+  var car = document.createElement("div"); car.className = "carrusel";
+  function flecha(cls, txt, dir) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "flecha " + cls;
+    b.textContent = txt; b.setAttribute("aria-label", dir > 0 ? "Siguiente" : "Anterior");
+    b.addEventListener("click", function () { pista.scrollBy({ left: dir * 240, behavior: "smooth" }); });
+    return b;
+  }
+  car.append(pista, flecha("ant", "‹", -1), flecha("sig", "›", 1));
+  cont.appendChild(car);
+
+  var p = document.createElement("p"); p.className = "sin";
+  p.textContent = "Sin publicación directa asociada todavía: " + sin.join(", ") + ".";
+  cont.appendChild(p);
+})();
+var ancho = innerWidth;
+addEventListener("resize", function () { if (innerWidth !== ancho) { ancho = innerWidth; pintar(); } });
+document.addEventListener("click", function (e) { if (!e.target.closest(".cel")) cerrarTodas(null); });
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") cerrarTodas(null); });
+</script>
+</body>
+</html>
