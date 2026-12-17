@@ -21,6 +21,8 @@
 <link rel="stylesheet" href="styles.css?v=7">
 <style>
 #portafolio{--card:var(--panel);--acc:var(--anil-bright);--onacc:var(--panel-raised);--shadow:0 1px 3px rgba(22,48,46,.10);font-family:var(--font-body)}
+.pf-viewport{overflow:visible;position:relative;z-index:5}
+#portafolio{padding-bottom:260px}
 #portafolio *{box-sizing:border-box}
 #portafolio h2{font-family:var(--font-mono)}
 #portafolio h2{margin:32px 0 12px;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
@@ -87,7 +89,7 @@
   </header>
 </div>
 
-<div class="scene-viewport">
+<div class="scene-viewport pf-viewport">
   <section class="scene section" id="portafolio">
     <div class="container">
       <p class="eyebrow">Apps de ganadería y agricultura</p>
