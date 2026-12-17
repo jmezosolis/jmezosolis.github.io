@@ -168,7 +168,7 @@ function celda(a, col, cols) {
   var bur = document.createElement("div");
   bur.className = "burbuja"; bur.setAttribute("role", "tooltip");
   var p = document.createElement("p"); p.textContent = a.t;
-  var peq = document.createElement("small"); peq.textContent = (a.ref ? a.ref.length + " artículos de respaldo · " : "") + "clic para abrir";
+  var peq = document.createElement("small"); peq.textContent = "clic para abrir";
   bur.append(p, peq);
 
   // En pantallas táctiles (sin cursor): primer toque muestra la información, segundo abre la app
