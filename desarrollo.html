@@ -92,43 +92,6 @@
     <div class="container">
       <p class="eyebrow">Apps de ganadería y agricultura</p>
       <div id="pf-main"></div>
-      <div class="sust" id="pf-sustento"></div>
-      <p style="color:var(--muted);font-size:.85rem;margin-top:28px;">Todas las apps funcionan en el navegador y se pueden instalar en el teléfono desde el menú del navegador.</p>
-    </div>
-  </section>
-</div>
-
-<div class="scene-viewport">
-  <section class="scene section">
-    <div class="container">
-      <p class="eyebrow" style="margin-bottom:18px;">Otros desarrollos</p>
-      <div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));">
-
-
-        <article class="card-3d" data-preview="infografia-potreros.jpg" data-preview-alt="Infografía del Planificador de Potreros">
-          <p class="card-kicker">Web · Leaflet · Turf.js</p>
-          <h3>Planificador de Potreros</h3>
-          <p>Planificador de pastoreo regenerativo: trazado de potreros sobre mapa, cálculo de superficie y capacidad de carga, rotación de lotes, historial de ocupación y análisis bromatológico por potrero. Funciona sin conexión y sincroniza al reconectar.</p>
-          <a class="card-link" href="https://snow-dugong-906541.hostingersite.com/" target="_blank" rel="noopener">Abrir la app →</a>
-          <span class="card-tap-hint">🖼 Toca para ver infografía</span>
-        </article>
-
-        <article class="card-3d" data-preview="infografia-agritraz.jpg" data-preview-alt="Infografía de Agritraz">
-          <p class="card-kicker">Android · Kotlin · Jetpack Compose</p>
-          <h3>Agritraz</h3>
-          <p>App nativa de gestión, trazabilidad y análisis de explotaciones ganaderas. Dashboards de salud, peso, reproducción y genética; cálculo de consanguinidad; chatbot de recomendaciones sobre el hato; lectura QR y geolocalización para trazabilidad.</p>
-          <span class="card-tap-hint">🖼 Toca para ver infografía</span>
-        </article>
-
-        <article class="card-3d" data-preview="infografia-hojas.jpg" data-preview-alt="Infografía del Sistema de Análisis Morfométrico de Hojas">
-          <p class="card-kicker">Python · OpenCV · Tkinter</p>
-          <h3>Sistema de Análisis Morfométrico de Hojas <span class="mono" style="font-size:0.6em; color:var(--muted);">v2.3</span></h3>
-          <p>Fenotipiado foliar en tiempo real por visión artificial: área, perímetro, largo/ancho, circularidad, compacidad, excentricidad y solidez, con calibración automática por cuadrado de referencia. Análisis colorimétrico CIE L*a*b* para detectar clorosis y estrés hídrico.</p>
-          <a class="card-link" href="https://github.com/jeueee/Folio-scan/releases/download/v2.3/FolioScan_Instalador_v2.3.exe">Descargar instalador (Windows) →</a>
-          <span class="card-tap-hint">🖼 Toca para ver infografía</span>
-        </article>
-
-      </div>
     </div>
   </section>
 </div>
@@ -233,65 +196,6 @@ function pintar() {
   todas.forEach(function (a, i) { grid.appendChild(celda(a, i % cols, cols)); });
 }
 pintar();
-(function () {
-  var cont = document.getElementById("pf-sustento");
-  var h = document.createElement("h2"); h.textContent = "Sustento científico";
-  var intro = document.createElement("p"); intro.className = "intro";
-  intro.textContent = "Publicaciones revisadas por pares en las que se basan las herramientas. Haz clic en una para leerla.";
-  cont.append(h, intro);
-
-  var NS = "http://www.w3.org/2000/svg";
-  function iconoDoc() {
-    var svg = document.createElementNS(NS, "svg");
-    svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("fill", "none");
-    svg.setAttribute("stroke", "currentColor"); svg.setAttribute("stroke-width", "1.6");
-    svg.setAttribute("stroke-linecap", "round"); svg.setAttribute("stroke-linejoin", "round");
-    svg.setAttribute("aria-hidden", "true");
-    ["M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z", "M14 3v5h5", "M9 13h6", "M9 17h6", "M9 9h2"].forEach(function (d) {
-      var p = document.createElementNS(NS, "path"); p.setAttribute("d", d); svg.appendChild(p);
-    });
-    return svg;
-  }
-
-  var pista = document.createElement("div"); pista.className = "pista";
-  var ORDEN = ["canal", "dorsal", "criollo", "peso_ml", "ecuaciones", "ultra", "vacio"];
-  var appDe = {}, sin = [];
-  GRUPOS.forEach(function (g) { g.apps.forEach(function (a) {
-    if (!a.ref) { sin.push(a.n); return; }
-    a.ref.forEach(function (k) { if (!appDe[k]) appDe[k] = a.n; });
-  }); });
-  ORDEN.forEach(function (k) {
-    if (!appDe[k]) return;
-    var x = ART[k];
-    var card = document.createElement("a");
-    card.className = "art"; card.href = x.u; card.target = "_blank"; card.rel = "noopener";
-    card.setAttribute("aria-label", x.t);
-    var placa = document.createElement("div"); placa.className = "placa";
-    if (x.img) { var im = document.createElement("img"); im.src = x.img; im.alt = ""; im.loading = "lazy"; placa.appendChild(im); }
-    else { placa.appendChild(iconoDoc()); }
-    var cuerpo = document.createElement("div"); cuerpo.className = "cuerpo";
-    var tema = document.createElement("span"); tema.className = "tema"; tema.textContent = x.tema;
-    var rev = document.createElement("span"); rev.className = "rev"; rev.textContent = x.r;
-    var chip = document.createElement("span"); chip.className = "app-chip"; chip.textContent = appDe[k];
-    cuerpo.append(tema, rev, chip);
-    card.append(placa, cuerpo);
-    pista.appendChild(card);
-  });
-
-  var car = document.createElement("div"); car.className = "carrusel";
-  function flecha(cls, txt, dir) {
-    var b = document.createElement("button"); b.type = "button"; b.className = "flecha " + cls;
-    b.textContent = txt; b.setAttribute("aria-label", dir > 0 ? "Siguiente" : "Anterior");
-    b.addEventListener("click", function () { pista.scrollBy({ left: dir * 240, behavior: "smooth" }); });
-    return b;
-  }
-  car.append(pista, flecha("ant", "‹", -1), flecha("sig", "›", 1));
-  cont.appendChild(car);
-
-  var p = document.createElement("p"); p.className = "sin";
-  p.textContent = "Sin publicación directa asociada todavía: " + sin.join(", ") + ".";
-  cont.appendChild(p);
-})();
 var ancho = innerWidth;
 addEventListener("resize", function () { if (innerWidth !== ancho) { ancho = innerWidth; pintar(); } });
 document.addEventListener("click", function (e) { if (!e.target.closest(".cel")) cerrarTodas(null); });
